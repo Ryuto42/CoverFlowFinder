@@ -1,12 +1,14 @@
 # Flow Finder（カスタム版）
 
-Cover Flow が使える macOS のファイルブラウザ [CoverFlowFinder](https://github.com/elliotttate/CoverFlowFinder) を、Finder や XtraFinder の代わりに毎日使えるように改造したフォークです。タブと分割、サイドバーの編集、一括リネーム、フォルダの比較などを追加しています。
-
-*An unofficial fork of [elliotttate/CoverFlowFinder](https://github.com/elliotttate/CoverFlowFinder) with Chrome-style tabs and split view, sidebar customization, batch rename, folder compare and more. The UI is localized in Japanese.*
-
 ![メイン画面：リストの右に Cover Flow と情報欄](screenshots/main-window.png)
 
+Cover Flow が使える macOS のファイルブラウザ [CoverFlowFinder](https://github.com/elliotttate/CoverFlowFinder) を、Finder や XtraFinder の代わりに毎日使えるように改造したフォークです。
+
+Chrome のようなタブと左右の分割、サイドバーの編集、一括リネーム、フォルダの比較などを追加しています。表示は日本語です。
+
 ![分割タブ：左右のペインで表示形式を変えられる](screenshots/split-tabs.png)
+
+> *An unofficial fork of [elliotttate/CoverFlowFinder](https://github.com/elliotttate/CoverFlowFinder) with Chrome-style tabs and split view, sidebar customization, batch rename, folder compare and more. The UI is localized in Japanese.*
 
 ## おもな機能
 
@@ -20,6 +22,8 @@ Cover Flow が使える macOS のファイルブラウザ [CoverFlowFinder](http
 - **標準のアプリの変更**：「情報を見る」や「このアプリケーションで開く」から、書類ごと、または同じ種類の書類すべての既定アプリを変えられる。
 - **Finder との連携**：Finder の右クリック「FlowFinder で開く」、フォルダを開く既定のアプリとしての利用。すでに開いているフォルダは、新しいタブを作らずにそのタブを前に出す。
 - **そのほか**：Git の状態表示、トラックパッドのスワイプで戻る・進む、パスの入力とコピー、ターミナルで開く、Dock アイコンへの進捗表示、日本語表示。
+
+本家の新しい版は、スクリプトで取り込めます。本家の配布版には、このフォークの改造は含まれません。
 
 ## 動作環境
 
