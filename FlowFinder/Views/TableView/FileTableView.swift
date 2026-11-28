@@ -1447,6 +1447,17 @@ final class FileTableCoordinator: NSObject, NSTableViewDataSource, NSTableViewDe
 
     // MARK: - NSTableViewDelegate
 
+    /// A thumbnail that arrived while this row's cell wasn't in the table yet (made during
+    /// `viewFor`, or prepared off screen) was only stored: show it now the cell is.
+    func tableView(_ tableView: NSTableView, didAdd rowView: NSTableRowView, forRow row: Int) {
+        guard row < items.count else { return }
+        let column = tableView.column(withIdentifier: NSUserInterfaceItemIdentifier(ListColumn.name.rawValue))
+        guard column >= 0, let cell = rowView.view(atColumn: column) as? FileNameCellView,
+              cell.representedURL == items[row].url,
+              let image = cachedThumbnail(for: items[row]) else { return }
+        cell.setIcon(image)
+    }
+
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
         guard let tableColumn = tableColumn,
               row < items.count else { return nil }
@@ -1922,11 +1933,12 @@ final class FileTableCoordinator: NSObject, NSTableViewDataSource, NSTableViewDe
         cell.identifier = identifier
         cell.delegate = self
 
+        // Before configuring: a result known synchronously (memory cache) is only stored, since this
+        // cell isn't in the table yet for storeThumbnail to update.
+        loadThumbnailIfNeeded(for: item)
+
         let thumbnail = cachedThumbnail(for: item) ?? (isLiveScrolling ? item.placeholderIcon : item.icon)
         cell.configure(item: item, thumbnail: thumbnail, tags: displayTags(for: item), appSettings: appSettings)
-
-        // Load thumbnail if needed
-        loadThumbnailIfNeeded(for: item)
 
         return cell
     }
